@@ -1,4 +1,4 @@
-def ifToDoInList(list):
+def ifToDoIsInList(list):
     if list == []:
         raise ValueError("List is empty")
     search = "#TODO"
@@ -7,4 +7,3 @@ def ifToDoInList(list):
             return True
         else:
             return False
-

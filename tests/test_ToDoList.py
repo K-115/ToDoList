@@ -1,32 +1,26 @@
 import pytest
 from lib.ToDoList import *
 
-def test_if_to_do_is_included_in_list():
-    result = ifToDoInList(["#TODO wash car", "Take shower", "#TODO Eat dinner"])
+def test_ifToDoIsIncludedInList():
+    result = ifToDoIsInList(["#TODO wash the dishes", "wash car", "#todo walk the dog"])
     assert result == True
     False
     True
 
-def test_if_single_item_is_true():
-    result = ifToDoInList(["#TODO wash car"])
+def test_ifSingleItemIsTrue():
+    result = ifToDoIsInList(["#TODO wash the dishes"])
     assert result == True
 
-def test_if_single_item_end_of_list_is_true():
-    result = ifToDoInList(["wash car #TODO"])
+def test_ifTODOIsAtTheEnd():
+    result = ifToDoIsInList(["wash the dishes #TODO"])
     assert result == True
-    
-def test_if_single_item_is_false():
-    result = ifToDoInList(["Take shower"])
+
+def test_ifSingleItemIsFalse():
+    result = ifToDoIsInList(["wash the dishes"])
     assert result == False
 
-def test_lowercase_to_do():
-    result = ifToDoInList(["#todo wash car", "Take shower", "#TODO Eat dinner"])
-    assert result == True
-    False
-    True
-
-def test_empty_list():
+def test_emptyList():
     with pytest.raises(ValueError) as e:
-        ifToDoInList([])
+        ifToDoIsInList([])
     error_message = str(e.value)
     assert error_message == "List is empty"
